@@ -38,11 +38,12 @@ python -m pip install --upgrade pip
 :: 4) Install runtime requirements
 pip install -r requirements.txt
 
-:: 5) (Optional) install dev / test tools
-pip install -r requirements-dev.txt
+:: 5) start app
+python launcher.py
 
-:: 6) (Optional) install the package in editable mode
-pip install -e .
+or easy install all and start app
+start_app.bat
+
 ```
 
 ### Linux / macOS
@@ -52,8 +53,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-pip install -r requirements-dev.txt  # optional
-pip install -e .  # optional
+python launcher.py
 ```
 
 ## Running Tests
@@ -130,5 +130,3 @@ See [`src/wsi_align_and_analyse/logic/aligners/README.md`](src/wsi_align_and_ana
 # Run plugin discovery test
 .\test_plugins.bat
 ```
-
-
