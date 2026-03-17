@@ -1,0 +1,56 @@
+# Legacy default/fallback configuration for WSI Align & Analyse v2.
+# Alignment and landmark runtime overrides are stored via App Settings (QSettings).
+# See logic/config_loader.py for the validated schema and merge order.
+
+thumbnail:
+  max_side_thumb: 1536     # px for initial thumbnails
+  hi_res_thumb: 4096       # px for fine alignment step
+  max_side_retry: 6144     # px for retry when QC warns
+
+photometric:
+  od_epsilon: 1e-6         # Stability epsilon for OD conversion
+  deconv_matrix:           # 3x3 color-deconvolution matrix (rows are stain vectors)
+    - [0.650, 0.072, 0.268]  # Hematoxylin
+    - [0.070, 0.990, 0.105]  # DAB
+    - [0.268, 0.105, 0.954]  # Residual
+  morph_open_size: 5       # Kernel size for morphological opening
+  morph_close_size: 7      # Kernel size for morphological closing
+
+alignment:
+  rough:
+    log_polar_base: 1.2    # Base for log-polar scaling grid
+  fine:
+    detector: "AKAZE"      # Default feature detector (AUTO, AKAZE, SIFT, ORB)
+    knn_ratio: 0.8         # Lowe ratio for KNN matching
+
+quality:
+  inlier_ratio_ok: 0.25
+  ncc_ok: 0.60
+  inlier_ratio_warn_low: 0.10
+  ncc_warn_low: 0.40
+
+landmarks:
+  dialog:
+    thumb_size: 8192
+  suggest_points:
+    detector: "AUTO"
+    thumb_size: 8192
+    retry_thumb_size: 16000
+    max_features: 12000
+    target_count: 12
+    min_spacing_px: 256
+    min_inliers: 8
+    ransac_thresh: 4.0
+    ransac_iters: 5000
+    ncc_min_score: 0.20
+
+diagnostics:
+  enabled_default: false
+  output_dir: "diagnostics"
+
+database:
+  url: "sqlite:///wsi_align.db"
+  echo: false
+
+paths:
+  temp_dir: "temp"

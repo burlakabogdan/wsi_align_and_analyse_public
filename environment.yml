@@ -1,0 +1,23 @@
+name: wsi_align
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - numpy>=1.24
+  - openslide-python>=1.3
+  - simpleitk>=2.3
+  - pyvips>=2.2
+  - paquo>=0.10
+  - onnxruntime>=1.17
+  - stardist>=0.9
+  - cellpose>=2.2
+  - pyqt>=6.6
+  - pip
+  - pip:
+      - black
+      - flake8
+      - pytest
+      - pytest-cov
+      - mypy

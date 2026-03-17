@@ -1,0 +1,7 @@
+# Development / testing dependencies
+pytest>=7.4
+pytest-qt
+pytest-cov
+black
+flake8
+mypy
